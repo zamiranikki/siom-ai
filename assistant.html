@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIOM AI Assistant | Chat With Our Virtual AI Consultant</title>
+<meta name="description" content="Chat with the SIOM AI Assistant. Ask about our services, get a recommendation, or book a consultation, right in your browser." />
+<meta property="og:title" content="SIOM AI Assistant" />
+<meta property="og:description" content="An interactive demo of our conversational AI capabilities." />
+<meta property="og:image" content="assets/images/logo.png" />
+<link rel="icon" href="assets/images/logo.png" />
+<link rel="canonical" href="assistant.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  .assistant-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: start; }
+  .suggestion-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .suggestion-list button {
+    text-align: left; background: var(--cream); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13.5px; font-family: var(--font-body);
+    color: var(--brown); cursor: pointer; transition: all 0.15s ease;
+  }
+  .suggestion-list button:hover { background: var(--peach); transform: translateX(3px); }
+  @media (max-width: 960px) {
+    .assistant-layout { grid-template-columns: 1fr; }
+    .chat-shell { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="SIOM AI Solutions logo" />SIOM AI Solutions</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <div class="has-dropdown">
+        <a href="company-overview.html">Company</a>
+        <div class="dropdown">
+          <a href="company-overview.html">Company Overview</a>
+          <a href="about.html">About SIOM AI</a>
+          <a href="organizational-structure.html">Organizational Structure</a>
+        </div>
+      </div>
+      <a href="services.html">Services</a>
+      <a href="industries.html">Industries</a>
+      <a href="ai-solutions.html">AI Solutions</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="book-consultation.html" class="btn btn-primary">Book a Consultation</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Interactive Demo</span>
+      <h1>SIOM AI Assistant</h1>
+      <p>Ask about our company, get a service recommendation, or book a consultation right here.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container assistant-layout">
+      <div>
+        <div class="feature-photo" style="margin-bottom: 22px;">
+          <img src="assets/images/ai-assistant.png" alt="SIOM AI Assistant chat preview" />
+        </div>
+        <div class="card">
+          <h3>What Can I Ask?</h3>
+          <p>The SIOM AI Assistant can:</p>
+          <ul style="color: var(--brown-soft); font-size: 14px; padding-left: 18px; list-style: disc;">
+            <li>Answer questions about SIOM AI</li>
+            <li>Explain our services and AI solutions</li>
+            <li>Recommend a service for your challenge</li>
+            <li>Help you book a consultation</li>
+            <li>Answer common FAQs</li>
+          </ul>
+          <div class="suggestion-list">
+            <button type="button" data-ask="What services do you offer?">"What services do you offer?"</button>
+            <button type="button" data-ask="Get a recommendation">"Can you recommend something for us?"</button>
+            <button type="button" data-ask="What industries do you work with?">"What industries do you work with?"</button>
+            <button type="button" data-ask="How much does it cost?">"How much does it cost?"</button>
+            <button type="button" data-ask="Book a Consultation">"I'd like to book a consultation"</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-shell">
+        <div class="chat-head">
+          <div class="avatar">✨</div>
+          <div>
+            <div class="title">SIOM AI Assistant</div>
+            <div class="status"><span class="dot"></span> Online · Replies instantly</div>
+          </div>
+          <button class="reset-btn" id="resetBtn" title="Restart conversation">Restart</button>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="composer">
+          <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off" />
+          <button id="sendBtn" title="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="background: var(--white);">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Prefer a Full Form?</h2>
+        <p>If you'd rather fill out a detailed request, our Book a Consultation page is just as quick.</p>
+        <div class="hero-ctas">
+          <a href="book-consultation.html" class="btn" style="background:white; color:var(--brown);">Book a Consultation</a>
+          <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/images/logo.png" alt="SIOM AI Solutions logo" /><span>SIOM AI Solutions</span></div>
+        <p>Systems Integration, Optimization &amp; Modeling AI Solutions. We guide businesses and institutions toward smarter, more efficient ways of working with AI.</p>
+        <div class="footer-social">
+          <a href="https://fb.com/siomaisolutions" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.5c0-.87.24-1.46 1.49-1.46H16.5V4.36C16.22 4.32 15.26 4.24 14.14 4.24c-2.33 0-3.93 1.42-3.93 4.03V10.5H7.8v3h2.41V21h3.29z"/></svg></a>
+          <a href="https://instagram.com/siom.aisolutions" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="company-overview.html">Company Overview</a></li>
+          <li><a href="about.html">About SIOM AI</a></li>
+          <li><a href="organizational-structure.html">Organizational Structure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="ai-solutions.html">AI Solutions</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><a href="mailto:xandranicoleg@gmail.com">xandranicoleg@gmail.com</a></li>
+          <li><a href="mailto:xheniorjruz@gmail.com">xheniorjruz@gmail.com</a></li>
+          <li><a href="book-consultation.html">Book a Consultation</a></li>
+          <li><a href="contact.html">Contact Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SIOM AI Solutions. All rights reserved.</span>
+      <span>GMA, Cavite, Philippines</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script>
+  document.querySelectorAll(".suggestion-list [data-ask]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById("userInput");
+      input.value = btn.getAttribute("data-ask");
+      document.getElementById("sendBtn").click();
+    });
+  });
+</script>
+</body>
+</html>

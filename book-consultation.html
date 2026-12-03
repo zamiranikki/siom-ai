@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a Consultation | SIOM AI Solutions</title>
+<meta name="description" content="Request a free consultation with SIOM AI Solutions. Tell us about your business and the AI service you're interested in, and we'll be in touch." />
+<meta property="og:title" content="Book a Consultation | SIOM AI Solutions" />
+<meta property="og:description" content="Request a free AI consultation." />
+<meta property="og:image" content="assets/images/logo.png" />
+<link rel="icon" href="assets/images/logo.png" />
+<link rel="canonical" href="book-consultation.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="SIOM AI Solutions logo" />SIOM AI Solutions</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <div class="has-dropdown">
+        <a href="company-overview.html">Company</a>
+        <div class="dropdown">
+          <a href="company-overview.html">Company Overview</a>
+          <a href="about.html">About SIOM AI</a>
+          <a href="organizational-structure.html">Organizational Structure</a>
+        </div>
+      </div>
+      <a href="services.html">Services</a>
+      <a href="industries.html">Industries</a>
+      <a href="ai-solutions.html">AI Solutions</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="book-consultation.html" class="btn btn-primary">Book a Consultation</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Get Started</span>
+      <h1>Book a Consultation</h1>
+      <p>Tell us a bit about your business and we'll be in touch within 1–2 business days.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">What Happens Next</span>
+        <h2>Simple, No-Pressure Process</h2>
+        <div class="grid" style="gap: 16px;">
+          <div class="card"><div class="icon">📝</div><h3>1. Submit Your Request</h3><p>Tell us about your business, your challenge, and the service you're interested in.</p></div>
+          <div class="card"><div class="icon">📬</div><h3>2. We Review &amp; Respond</h3><p>Our team reviews your request and reaches out within 1–2 business days.</p></div>
+          <div class="card"><div class="icon">🤝</div><h3>3. We Schedule a Call</h3><p>We'll set up a free consultation to explore the right next step together.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card">
+          <form id="consultForm" novalidate action="https://formspree.io/f/mvkaeero" method="POST">
+            <input type="hidden" name="_subject" value="New consultation request - SIOM AI website" />
+            <input type="hidden" id="fReference" name="reference" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="field" data-required data-type="name">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="fName" name="name" placeholder="Juan Dela Cruz" />
+              <div class="error-msg">Please enter your full name.</div>
+            </div>
+            <div class="form-row">
+              <div class="field" data-required data-type="email">
+                <label>Email <span class="req">*</span></label>
+                <input type="email" id="fEmail" name="email" placeholder="you@company.com" />
+                <div class="error-msg">Please enter a valid email address.</div>
+              </div>
+              <div class="field" data-type="phone">
+                <label>Phone Number</label>
+                <input type="tel" id="fPhone" name="phone" placeholder="0917-123-4567" />
+                <div class="error-msg">Please enter a valid phone number.</div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Company / Organization</label>
+              <input type="text" id="fCompany" name="company" placeholder="Your company (optional)" />
+            </div>
+            <div class="field" data-required>
+              <label>Service of Interest <span class="req">*</span></label>
+              <select id="fService" name="service">
+                <option value="">Select a service</option>
+                <option value="ai-consulting">AI Consulting</option>
+                <option value="ai-readiness">AI Readiness Assessment</option>
+                <option value="ai-adoption-strategy">AI Adoption Strategy</option>
+                <option value="ai-integration">AI Integration Services</option>
+                <option value="workflow-automation">Workflow Automation</option>
+                <option value="process-optimization">Process Optimization</option>
+                <option value="business-automation">Business Automation</option>
+                <option value="prompt-engineering">Prompt Engineering</option>
+                <option value="data-analytics">Data Analytics</option>
+                <option value="ai-training">AI Training Programs</option>
+                <option value="custom-ai-solutions">Custom AI Solutions</option>
+                <option value="chatbot-development">Chatbot Development</option>
+                <option value="unsure">Not sure yet (please recommend one)</option>
+              </select>
+              <div class="error-msg">Please select a service.</div>
+            </div>
+            <div class="field checkbox">
+              <input type="checkbox" id="fReadiness" name="readiness_assessment_requested" />
+              <label for="fReadiness" style="margin:0;">This inquiry includes a request for an AI Readiness Assessment</label>
+            </div>
+            <div class="field">
+              <label>Message / Additional Details</label>
+              <textarea id="fMessage" name="message" placeholder="Tell us a bit about your business or the problem you're trying to solve..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="check">✓</div>
+            <h3>Thank you!</h3>
+            <p id="successMessage">Your consultation request has been received.</p>
+            <p style="font-weight:700; color: var(--brown);" id="successReference"></p>
+            <button type="button" class="btn btn-ghost" id="submitAnother">Submit Another Request</button>
+          </div>
+          <div class="form-error" id="formError">
+            <p>Something went wrong submitting your request. Please try again, or email us directly at <a href="mailto:xandranicoleg@gmail.com">xandranicoleg@gmail.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/images/logo.png" alt="SIOM AI Solutions logo" /><span>SIOM AI Solutions</span></div>
+        <p>Systems Integration, Optimization &amp; Modeling AI Solutions. We guide businesses and institutions toward smarter, more efficient ways of working with AI.</p>
+        <div class="footer-social">
+          <a href="https://fb.com/siomaisolutions" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.5c0-.87.24-1.46 1.49-1.46H16.5V4.36C16.22 4.32 15.26 4.24 14.14 4.24c-2.33 0-3.93 1.42-3.93 4.03V10.5H7.8v3h2.41V21h3.29z"/></svg></a>
+          <a href="https://instagram.com/siom.aisolutions" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="company-overview.html">Company Overview</a></li>
+          <li><a href="about.html">About SIOM AI</a></li>
+          <li><a href="organizational-structure.html">Organizational Structure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="ai-solutions.html">AI Solutions</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><a href="mailto:xandranicoleg@gmail.com">xandranicoleg@gmail.com</a></li>
+          <li><a href="mailto:xheniorjruz@gmail.com">xheniorjruz@gmail.com</a></li>
+          <li><a href="book-consultation.html">Book a Consultation</a></li>
+          <li><a href="contact.html">Contact Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SIOM AI Solutions. All rights reserved.</span>
+      <span>GMA, Cavite, Philippines</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  const params = new URLSearchParams(location.search);
+  const presetService = params.get("service");
+  if (presetService) {
+    const select = document.getElementById("fService");
+    const opt = select.querySelector(`option[value="${presetService}"]`);
+    if (opt) opt.selected = true;
+  }
+
+  function isValidName(s) { return /^[a-zA-Z.\-' ]{2,60}$/.test(s.trim()); }
+  function isValidEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim()); }
+  function isValidPhone(s) { return s.trim() === "" || /^[+]?[\d\s\-().]{7,18}$/.test(s.trim()); }
+
+  function genReference() {
+    const now = new Date();
+    const ymd = now.getFullYear().toString().slice(2) + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `SIOM-LEAD-${ymd}-${rand}`;
+  }
+  function loadLeads() { try { return JSON.parse(localStorage.getItem("siom_leads_v1")) || []; } catch (e) { return []; } }
+  function saveLeads(list) { localStorage.setItem("siom_leads_v1", JSON.stringify(list)); }
+
+  const form = document.getElementById("consultForm");
+  const successEl = document.getElementById("formSuccess");
+  const errorEl = document.getElementById("formError");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const nameField = document.getElementById("fName").closest(".field");
+    const emailField = document.getElementById("fEmail").closest(".field");
+    const phoneField = document.getElementById("fPhone").closest(".field");
+    const serviceField = document.getElementById("fService").closest(".field");
+
+    const name = document.getElementById("fName").value;
+    const email = document.getElementById("fEmail").value;
+    const phone = document.getElementById("fPhone").value;
+    const company = document.getElementById("fCompany").value;
+    const serviceSelect = document.getElementById("fService");
+    const serviceName = serviceSelect.options[serviceSelect.selectedIndex] ? serviceSelect.options[serviceSelect.selectedIndex].text : "";
+    const readiness = document.getElementById("fReadiness").checked;
+    const message = document.getElementById("fMessage").value;
+
+    nameField.classList.toggle("has-error", !isValidName(name));
+    if (!isValidName(name)) valid = false;
+
+    emailField.classList.toggle("has-error", !isValidEmail(email));
+    if (!isValidEmail(email)) valid = false;
+
+    phoneField.classList.toggle("has-error", !isValidPhone(phone));
+    if (!isValidPhone(phone)) valid = false;
+
+    serviceField.classList.toggle("has-error", !serviceSelect.value);
+    if (!serviceSelect.value) valid = false;
+
+    if (!valid) return;
+
+    const reference = genReference();
+    document.getElementById("fReference").value = reference;
+
+    errorEl.classList.remove("show");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error("Submission failed");
+
+      const all = loadLeads();
+      all.push({
+        reference, name: name.trim(), email: email.trim(), phone: phone.trim(), company: company.trim(),
+        serviceId: serviceSelect.value, serviceName, readinessRequested: readiness, message: message.trim(),
+        createdAt: new Date().toISOString()
+      });
+      saveLeads(all);
+
+      document.getElementById("successMessage").textContent = `Thanks, ${name.trim().split(" ")[0]}! We'll be in touch at ${email.trim()} within 1-2 business days.`;
+      document.getElementById("successReference").textContent = `Reference: ${reference}`;
+      form.style.display = "none";
+      successEl.classList.add("show");
+    } catch (err) {
+      errorEl.classList.add("show");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Request";
+    }
+  });
+
+  document.getElementById("submitAnother").addEventListener("click", () => {
+    form.reset();
+    form.style.display = "block";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Request";
+    successEl.classList.remove("show");
+    errorEl.classList.remove("show");
+    document.querySelectorAll("#consultForm .field.has-error").forEach((f) => f.classList.remove("has-error"));
+  });
+})();
+</script>
+</body>
+</html>
