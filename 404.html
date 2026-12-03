@@ -18,27 +18,15 @@
     justify-content: center;
     text-align: center;
     padding: 80px 24px;
-    background: radial-gradient(60% 50% at 50% 0%, var(--peach) 0%, var(--cream) 70%);
-  }
-  .lost-bot {
-    font-size: 72px;
-    display: inline-block;
-    animation: lostFloat 2.6s ease-in-out infinite;
-  }
-  @keyframes lostFloat {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-14px) rotate(4deg); }
+    background: var(--cream);
   }
   .lost-code {
     font-family: var(--font-head);
     font-weight: 800;
-    font-size: clamp(64px, 14vw, 140px);
+    font-size: clamp(48px, 8vw, 72px);
     line-height: 1;
-    margin: 10px 0 0;
-    background: linear-gradient(135deg, var(--orange-deep), var(--brown));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    margin: 0 0 8px;
+    color: var(--orange-deep);
   }
   .lost-wrap h1 {
     margin: 4px 0 12px;
@@ -94,10 +82,9 @@
 <main>
   <section class="lost-wrap">
     <div>
-      <span class="lost-bot" role="img" aria-label="Confused robot">🤖</span>
       <p class="lost-code">404</p>
-      <h1>Looks like this page wandered off mid-conversation.</h1>
-      <p>Even our AI Assistant can't find anything at this address. Let's get you back to somewhere useful.</p>
+      <h1>We couldn't find that page.</h1>
+      <p>The page may have moved or the link may be out of date. Here are a couple of ways to get back on track.</p>
       <div class="lost-actions">
         <a href="index.html" class="btn btn-primary">Back to Home</a>
         <a href="assistant.html" class="btn btn-ghost">Ask the SIOM AI Assistant</a>

@@ -45,8 +45,28 @@
   ];
 
   const STORAGE_KEY = "siom_leads_v1";
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvkaeero";
   function loadLeads() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; } }
   function saveLeads(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+  async function submitLeadToFormspree(lead) {
+    const fd = new FormData();
+    fd.append("_subject", "New consultation request - SIOM AI Assistant");
+    fd.append("reference", lead.reference);
+    fd.append("name", lead.name);
+    fd.append("email", lead.email);
+    fd.append("phone", lead.phone || "Not provided");
+    fd.append("company", lead.company || "Not provided");
+    fd.append("service", lead.serviceName);
+    fd.append("message", lead.message || "Not provided");
+    fd.append("source", "SIOM AI Assistant chat widget");
+    fd.append("_gotcha", "");
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      body: fd,
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) throw new Error("Formspree submission failed");
+  }
   function genReference() {
     const now = new Date();
     const ymd = now.getFullYear().toString().slice(2) + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
@@ -68,7 +88,9 @@
     row.className = "row " + (sender === "user" ? "user" : "bot");
     const avatar = document.createElement("div");
     avatar.className = "avatar-sm";
-    avatar.textContent = sender === "user" ? "🙂" : "✨";
+    avatar.innerHTML = sender === "user"
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.6 8.6 0 0 1-3.7-.8L3 21l1.9-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>';
     const col = document.createElement("div");
     const bubble = document.createElement("div");
     bubble.className = "bubble";
@@ -100,7 +122,7 @@
   function showTyping() {
     typingRow = document.createElement("div");
     typingRow.className = "typing-row";
-    typingRow.innerHTML = '<div class="avatar-sm">✨</div><div class="typing-bubble"><span></span><span></span><span></span></div>';
+    typingRow.innerHTML = '<div class="avatar-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.6 8.6 0 0 1-3.7-.8L3 21l1.9-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div class="typing-bubble"><span></span><span></span><span></span></div>';
     messagesEl.appendChild(typingRow);
     scrollToBottom();
   }
@@ -314,11 +336,24 @@
     };
     const all = loadLeads(); all.push(lead); saveLeads(all);
     resetSession();
-    await botSay(
-      `🎉 Thank you${greetSuffix()}! Your consultation request has been submitted.\n\n` +
-      `Reference: ${reference}\n\n` +
-      `Our team will reach out within 1–2 business days at ${lead.email}. You can also email us directly at ${COMPANY.email}.`
-    );
+    showTyping();
+    try {
+      await submitLeadToFormspree(lead);
+      hideTyping();
+      addMessage(
+        `Thank you${greetSuffix()}. Your consultation request has been submitted.\n\n` +
+        `Reference: ${reference}\n\n` +
+        `Our team will reach out within 1–2 business days at ${lead.email}. You can also email us directly at ${COMPANY.email}.`,
+        "bot"
+      );
+    } catch (err) {
+      hideTyping();
+      addMessage(
+        `I saved your request (reference: ${reference}), but couldn't send it through just now.\n\n` +
+        `To make sure we see it, please email us directly at ${COMPANY.email} with the reference above.`,
+        "bot"
+      );
+    }
     addQuickReplies(["Ask another question", "Anything else"]);
   }
 
@@ -328,7 +363,7 @@
   if (resetBtn) resetBtn.addEventListener("click", () => { resetSession(); messagesEl.innerHTML = ""; boot(); });
 
   async function boot() {
-    await botSay("Welcome to SIOM AI Solutions ✨\n\nI'm the SIOM AI Assistant. I can answer questions about our company and services, recommend a solution for your challenge, or help you book a consultation.");
+    await botSay("Welcome to SIOM AI Solutions.\n\nI'm the SIOM AI Assistant. I can answer questions about our company and services, recommend a solution for your challenge, or help you book a consultation.");
     addQuickReplies(["What services do you offer?", "Get a recommendation", "Book a Consultation", "About SIOM AI"]);
     inputEl.focus();
   }
