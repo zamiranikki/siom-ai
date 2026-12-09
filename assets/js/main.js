@@ -9,8 +9,9 @@
   const navLinks = document.querySelector(".nav-links");
   if (navToggle && navLinks) {
     navToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", navLinks.classList.contains("open"));
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", isOpen);
+      document.body.classList.toggle("nav-open", isOpen);
     });
     document.querySelectorAll(".has-dropdown > a").forEach((trigger) => {
       trigger.addEventListener("click", (e) => {
@@ -21,7 +22,11 @@
       });
     });
     navLinks.querySelectorAll("a:not(.has-dropdown > a)").forEach((a) => {
-      a.addEventListener("click", () => navLinks.classList.remove("open"));
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("nav-open");
+      });
     });
   }
 
